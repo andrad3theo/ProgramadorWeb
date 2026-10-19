@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Produtos</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color:rgb(26, 26, 177);
+            margin-bottom: 30px;
+        }
+        form {
+            width: 80%;
+            margin: auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+        fieldset {
+            border: 2px solid rgb(26, 26, 177);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        legend {
+            background-color: #ff911b;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        input[type=text], input[type=date], input[type=number], select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 6px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+        textarea {
+            resize: none;
+        }
+        input[type=submit], input[type=reset] {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Cadastro de Produtos</h1>
+    <form>
+        <fieldset>
+            <legend>Informações do Produto</legend>
+            <p>
+                <label>Código: </label>
+                <input type="text">
+            </p>
+            <p>
+                <label>Nome do produto: </label>
+                <input type="text" maxlength="100">
+            </p>
+            <p>
+                <label>Descrição: </label>
+                <textarea rows="5" cols="40" placeholder="Digite uma descrição do produto" maxlength="500"></textarea>
+            </p>
+            <p>
+                <label>Categoria: </label>
+                <select>
+                    <option value="">Selecione uma categoria</option>
+                    <option value="eletronicos">Eletrônicos</option>
+                    <option value="informatica">Informática</option>
+                    <option value="moveis">Móveis</option>
+                    <option value="outros">Outros</option>
+                </select>
+            </p>
+        </fieldset>
+        <fieldset>
+            <legend>Valores e Estoque</legend>
+            <p>
+                <label>Preço: </label>
+                <input type="number" min="0" step="0.01">
+            </p>
+            <p>
+                <label>Quantidade em estoque: </label>
+                <input type="number" min="0" step="1">
+            </p>
+            <p>
+                <label>Data de validade: </label>
+                <input type="date">
+            </p>
+            <p>
+                <label>Cor do produto: </label>
+                <input type="color">
+            </p>
+        </fieldset>
+        <input type="submit" value="Cadastrar">
+        <input type="reset" value="Limpar">
+    </form>
+</body>
+</html>

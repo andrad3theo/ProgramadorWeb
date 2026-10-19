@@ -1,0 +1,24 @@
+/*Classe para botão verde*/
+.verde {
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.verde:hover {
+    background-color: darkgreen;
+}
+/*Classe para botão laranja*/
+.laranja {
+    background-color: orange;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.laranja:hover {
+    background-color: darkorange;
+}

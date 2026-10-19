@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divulgação de Produto</title>
+    <style>
+        h1 {
+            text-align: center;
+            background-color: yellow;
+            padding: 10px;
+        }
+        .container{
+            margin: 30px 60px;
+        }
+        fieldset {
+            border-radius: 10px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        td, th {
+        border: 1px solid #dddddd;
+        text-align: left;
+        padding: 8px;
+        }
+        tr:nth-child(even) {
+        background-color: #dddddd;
+        }
+        form {
+            width: 80%;
+            margin: auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+        input[type=number], select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 10px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+        input[type=submit] {
+            width: 100%;
+            padding: 12px 25px;
+            border: none;
+            margin-top: 10px;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: dodgerblue;
+            color: white;
+        }
+        input[type=submit]:hover {
+            background-color: rgb(20, 93, 167);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Conheça nosso mais novo produto!!!</h1>
+    </header>
+    <div class="container">
+        <h2>VácuoMestre 3000</h2>
+        <img src="./imagens/capivara.webp" alt="Capivara">
+        <img src="./imagens/desconto.jpg" alt="Desconto" style="width: 300px;">
+        <h2 style="color: green;">R$ 420,99</h2>
+        <h3>O Alarme Sonoro de Procrastinação:</h3>
+        <p>
+            O VácuoMestre 3000 é um pequeno totem em formato de capivara entediada que fica na sua mesa. Ele se conecta via Wi-Fi ao seu computador e monitora o seu nível de foco. Quando percebe que você abriu a aba do YouTube, do Instagram ou está há mais de 7 minutos olhando para o nada fingindo que pensa, ele emite um som constrangedor ou solta frases passivo-agressivas em voz alta para todo o escritório ouvir.
+        </p>
+        <fieldset>
+            <legend>Especificações do produto</legend>
+            <table>
+                <tr>
+                    <th>Quantidade</th>
+                    <th>Item</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Capivara de plástico emborrachado com alto-falante chiado</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Cabo USB-C que nunca alcança a tomada direito</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Um certificado de "Inutilidade Comprovada" assinado pelo setor de RH da sua mente</td>
+                </tr>
+            </table>
+        </fieldset>
+    </div>
+    <div class="container">
+        <form>
+            <h2>Adiquira já o seu!</h2>
+            <label>Quantidade: </label>
+            <input type="number" min="1" step="1" required>
+            <label>Forma de pagamento: </label>
+            <select required>
+                <option value="">Escolha uma forma de pagamento</option>
+                <option value="pix">Pix</option>
+                <option value="debito">Débito</option>
+                <option value="credito">Crédito</option>
+            </select>
+            <input type="submit" value="Comprar">
+        </form>
+    </div>
+</body>
+</html>
