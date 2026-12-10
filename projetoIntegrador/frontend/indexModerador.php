@@ -84,7 +84,7 @@ unset($_SESSION["mensagem"], $_SESSION["tema"]);
                             <td><?= $r['assunto'] ?></td>
                             <td><?= $r['status'] ?></td>
                             <td>
-                                <button class="btn btn-success" type="button" onclick="acompanhar(this)" data-id="<?= $r['id_reclamacao'] ?>" data-categoria="<?= $r['categoria'] ?>" data-assunto="<?= $r['assunto'] ?>" data-sugestao="<?= $r['sugestao'] ?>" data-bairro="<?= $r['bairro'] ?>" data-rua="<?= $r['rua'] ?>" data-complemento="<?= $r['complemento'] ?>" data-foto="<?= $r['foto'] ?>" data-inicio="<?= $r['dataInicial'] ?>" data-fim="<?= $r['dataFinal'] ?>" data-status="<?= $r['status'] ?>">
+                                <button class="btn btn-success" type="button" onclick="acompanhar(this)" data-id="<?= $r['id_reclamacao'] ?>" data-protocolo="<?= $r['protocolo'] ?>" data-categoria="<?= $r['categoria'] ?>" data-assunto="<?= $r['assunto'] ?>" data-sugestao="<?= $r['sugestao'] ?>" data-bairro="<?= $r['bairro'] ?>" data-rua="<?= $r['rua'] ?>" data-complemento="<?= $r['complemento'] ?>" data-foto="<?= $r['foto'] ?>" data-inicio="<?= $r['dataInicial'] ?>" data-fim="<?= $r['dataFinal'] ?>" data-status="<?= $r['status'] ?>">
                                     <i class="fas fa-search"></i>
                                 </button>
                             </td>
@@ -148,57 +148,73 @@ unset($_SESSION["mensagem"], $_SESSION["tema"]);
                             <div id="linhaTempo"></div>
 
                         </div>
+                        <form action="../backend/gerenciarReclamacao.php" method="post">
+                            <div class="col-md-6">
+                                <label class="form-label">Protocolo</label>
+                                <input type="text" id="protocolo" name="protocolo" class="form-control" readonly>
+                            </div>
 
-                        <div class="col-md-6">
-                            <label class="form-label">Protocolo</label>
-                            <input type="text" id="id" class="form-control" readonly>
-                        </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Categoria</label>
+                                <input type="text" id="categoria" class="form-control" readonly>
+                            </div>
 
-                        <div class="col-md-6">
-                            <label class="form-label">Categoria</label>
-                            <input type="text" id="categoria" class="form-control" readonly>
-                        </div>
+                            <div class="col-12">
+                                <label class="form-label">Assunto</label>
+                                <input type="text" id="assunto" class="form-control" readonly>
+                            </div>
 
-                        <div class="col-12">
-                            <label class="form-label">Assunto</label>
-                            <input type="text" id="assunto" class="form-control" readonly>
-                        </div>
+                            <div class="col-12">
+                                <label class="form-label">Sugestão</label>
+                                <textarea id="sugestao" class="form-control" rows="3" readonly></textarea>
+                            </div>
 
-                        <div class="col-12">
-                            <label class="form-label">Sugestão</label>
-                            <textarea id="sugestao" class="form-control" rows="3" readonly></textarea>
-                        </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Bairro</label>
+                                <input type="text" id="bairro" class="form-control" readonly>
+                            </div>
 
-                        <div class="col-md-6">
-                            <label class="form-label">Bairro</label>
-                            <input type="text" id="bairro" class="form-control" readonly>
-                        </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Rua</label>
+                                <input type="text" id="rua" class="form-control" readonly>
+                            </div>
 
-                        <div class="col-md-6">
-                            <label class="form-label">Rua</label>
-                            <input type="text" id="rua" class="form-control" readonly>
-                        </div>
+                            <div class="col-12">
+                                <label class="form-label">Complemento</label>
+                                <input type="text" id="complemento" class="form-control" readonly>
+                            </div>
 
-                        <div class="col-12">
-                            <label class="form-label">Complemento</label>
-                            <input type="text" id="complemento" class="form-control" readonly>
-                        </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Data inicial</label>
+                                <input type="text" id="dataInicial" class="form-control" readonly>
+                            </div>
 
-                        <div class="col-md-6">
-                            <label class="form-label">Data inicial</label>
-                            <input type="text" id="inicio" class="form-control" readonly>
-                        </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Data final</label>
+                                <input type="text" id="dataFinal" class="form-control" readonly>
+                            </div>
 
-                        <div class="col-md-6">
-                            <label class="form-label">Data final</label>
-                            <input type="text" id="fim" class="form-control" readonly>
-                        </div>
+                            <div class="col-12">
+                                <label class="form-label">Foto</label>
+                                <div id="fotoContainer"></div>
+                            </div>
 
-                        <div class="col-12">
-                            <label class="form-label">Foto</label>
-                            <div id="fotoContainer"></div>
-                        </div>
+                            <div class="mb-3 col-12">
+                                <label for="status">Status:</label>
+                                <select class="form-select" id="status" name="status">
+                                    <option value="" selected>Alterar status</option>
+                                    <option value="Enviada">Enviada</option>
+                                    <option value="Recebida">Recebida</option>
+                                    <option value="Encaminhada">Encaminhada</option>
+                                    <option value="Finalizada">Finalizada</option>
+                                </select>
+                            </div>
 
+                            <div class="d-grid gap-2">
+                                <input type="hidden" id="id" name="id">
+                                <input class="btn btn-success" type="submit" id="acao" name="acao" value="Editar">
+                            </div>
+                        </form>        
                     </div>
 
                 </div>
@@ -219,85 +235,97 @@ unset($_SESSION["mensagem"], $_SESSION["tema"]);
     <script>
         function atualizarLinhaTempo(status) {
 
-        const etapas = [
-            "Enviada",
-            "Recebida",
-            "Encaminhada",
-            "Finalizada"
-        ];
+            const etapas = [
+                "Enviada",
+                "Recebida",
+                "Encaminhada",
+                "Finalizada"
+            ];
 
-        const linhaTempo = document.getElementById("linhaTempo");
+            const linhaTempo = document.getElementById("linhaTempo");
 
-        const statusAtual = status.trim().toLowerCase();
+            const statusAtual = status.trim().toLowerCase();
 
-        const indiceAtual = etapas.findIndex(
-            etapa => etapa.toLowerCase() === statusAtual
-        );
+            const indiceAtual = etapas.findIndex(
+                etapa => etapa.toLowerCase() === statusAtual
+            );
 
-        if (indiceAtual === -1) {
-            linhaTempo.innerHTML = `
-                <div class="alert alert-warning">
-                    Status não identificado: ${status}
-                </div>
-            `;
-            return;
-        }
-
-        let html = "";
-
-        etapas.forEach((etapa, indice) => {
-
-            let icone = "circle";
-            let cor = "secondary";
-            let texto = "text-muted";
-
-            if (indice < indiceAtual) {
-                icone = "check-circle-fill";
-                cor = "success";
-                texto = "text-success";
-
-            } else if (indice === indiceAtual) {
-                icone = "record-circle";
-                cor = "primary";
-                texto = "text-primary fw-bold";
+            if (indiceAtual === -1) {
+                linhaTempo.innerHTML = `
+                    <div class="alert alert-warning">
+                        Status não identificado: ${status}
+                    </div>
+                `;
+                return;
             }
 
-            html += `
-                <div class="d-flex align-items-stretch gap-3">
+            let html = "";
 
-                    <div class="d-flex flex-column align-items-center">
+            etapas.forEach((etapa, indice) => {
 
-                        <i class="fas fa-${icone} text-${cor}"
-                        style="font-size: 22px;"></i>
+                let icone = "circle";
+                let cor = "secondary";
+                let texto = "text-muted";
 
-                        ${indice !== etapas.length - 1 ? `
-                            <div style="
-                                width: 2px;
-                                height: 45px;
-                                background-color: ${indice < indiceAtual ? '#198754' : '#dee2e6'};
-                            "></div>
-                        ` : ""}
+                if (indice < indiceAtual) {
+                    icone = "check-circle-fill";
+                    cor = "success";
+                    texto = "text-success";
+
+                } else if (indice === indiceAtual) {
+                    icone = "record-circle";
+                    cor = "primary";
+                    texto = "text-primary fw-bold";
+                }
+
+                html += `
+                    <div class="d-flex align-items-stretch gap-3">
+
+                        <div class="d-flex flex-column align-items-center">
+
+                            <i class="fas fa-${icone} text-${cor}"
+                            style="font-size: 22px;"></i>
+
+                            ${indice !== etapas.length - 1 ? `
+                                <div style="
+                                    width: 2px;
+                                    height: 45px;
+                                    background-color: ${indice < indiceAtual ? '#198754' : '#dee2e6'};
+                                "></div>
+                            ` : ""}
+
+                        </div>
+
+                        <div class="pb-4">
+                            <span class="${texto}">
+                                ${etapa}
+                            </span>
+
+                            ${indice === indiceAtual ? `
+                                <div class="small text-muted">
+                                    Etapa atual da solicitação
+                                </div>
+                            ` : ""}
+                        </div>
 
                     </div>
+                `;
+            });
 
-                    <div class="pb-4">
-                        <span class="${texto}">
-                            ${etapa}
-                        </span>
+            linhaTempo.innerHTML = html;
+        }
 
-                        ${indice === indiceAtual ? `
-                            <div class="small text-muted">
-                                Etapa atual da solicitação
-                            </div>
-                        ` : ""}
-                    </div>
+        function formatarData(data) {
+            if (!data) {
+                return "Não finalizada";
+            }
 
-                </div>
-            `;
-        });
+            const [dataParte, horaParte] = data.split(" ");
 
-        linhaTempo.innerHTML = html;
-    }
+            const [ano, mes, dia] = dataParte.split("-");
+
+            return `${dia}/${mes}/${ano} às ${horaParte}`;
+        }
 
         function acompanhar(botao) {
 
@@ -306,14 +334,15 @@ unset($_SESSION["mensagem"], $_SESSION["tema"]);
 
             // Preenche os campos do modal
             document.getElementById("id").value = dados.id;
+            document.getElementById("protocolo").value = dados.protocolo;
             document.getElementById("categoria").value = dados.categoria;
             document.getElementById("assunto").value = dados.assunto;
             document.getElementById("sugestao").value = dados.sugestao;
             document.getElementById("bairro").value = dados.bairro;
             document.getElementById("rua").value = dados.rua;
             document.getElementById("complemento").value = dados.complemento;
-            document.getElementById("inicio").value = dados.inicio;
-            document.getElementById("fim").value = dados.fim;
+            document.getElementById("dataInicial").value = formatarData(dados.inicio);
+            document.getElementById("dataFinal").value = formatarData(dados.fim);
             atualizarLinhaTempo(dados.status);
 
             // Exibe a foto, caso exista

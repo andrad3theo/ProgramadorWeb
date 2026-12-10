@@ -24,20 +24,38 @@ if (session_status() == PHP_SESSION_NONE) {
                 </button>
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
 
+                    <?php if(isset($_SESSION['id_usuario']) || isset($_SESSION['id_servidor'])) { ?>
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li class="nav-item">
-                            <a class="nav-link" href="./index.php">Início</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">Reclamações</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">Sugestões</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="./acompanharSolicitacoes.php">Acompanhar Solicitações</a>
-                        </li>
+                        <?php if($_SESSION['tipo'] === "Comum") { ?>
+                            <li class="nav-item">
+                                <a class="nav-link" href="./index.php">Início</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="./acompanharSolicitacoes.php">Acompanhar Solicitações</a>
+                            </li>
+                        <?php } ?>
+                        <?php if($_SESSION['tipo'] === "Servidor") { ?>
+                            <li class="nav-item">
+                                <a class="nav-link" href="./indexModerador.php">Início</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Reclamações</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Sugestões</a>
+                            </li>
+                        <?php } ?>
                     </ul>
+                    <?php } else { ?>
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link" href="./index.php">Início</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="./acompanharSolicitacoes.php">Acompanhar Solicitações</a>
+                            </li>
+                        </ul>
+                    <?php } ?>
 
                     <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                         <li class="nav-item mx-1">

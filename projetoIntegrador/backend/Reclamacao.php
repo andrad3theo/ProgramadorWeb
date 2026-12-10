@@ -125,6 +125,26 @@ class Reclamacao {
         return ['id' => $this->conn->lastInsertId(), 'protocolo' => $protocolo, 'senha' => $senha];
     }
 
+    public function editar(int $id, string $status): bool {
+        if ($status === "Finalizada") {
+            $data = new DateTime("now");
+            $fim = $data->format("Y-m-d H:i:s");
+
+            $sql = "UPDATE tb_reclamacoes_anonimas SET status = :status, dataFinal = :fim  WHERE id_reclamacao = :id";
+
+            $stmt = $this->conn->prepare($sql);
+
+            return $stmt->execute(['id' => $id, 'status'=> $status, 'fim'=> $fim]);
+        }
+        else {
+            $sql = "UPDATE tb_reclamacoes_anonimas SET status = :status  WHERE id_reclamacao = :id";
+
+            $stmt = $this->conn->prepare($sql);
+
+            return $stmt->execute(['id' => $id, 'status'=> $status]);
+        }
+    }
+
     public function cancelar(int $id): bool {
         $status = "Cancelada";
 

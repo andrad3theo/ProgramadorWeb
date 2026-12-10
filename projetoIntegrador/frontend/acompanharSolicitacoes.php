@@ -82,7 +82,7 @@ unset($_SESSION["mensagem"]);
                             <td><?= $r['assunto'] ?></td>
                             <td><?= $r['status'] ?></td>
                             <td>
-                                <button class="btn btn-success" type="button" onclick="acompanhar(this)" data-id="<?= $r['id_reclamacao'] ?>" data-categoria="<?= $r['categoria'] ?>" data-assunto="<?= $r['assunto'] ?>" data-sugestao="<?= $r['sugestao'] ?>" data-bairro="<?= $r['bairro'] ?>" data-rua="<?= $r['rua'] ?>" data-complemento="<?= $r['complemento'] ?>" data-foto="<?= $r['foto'] ?>" data-inicio="<?= $r['dataInicial'] ?>" data-fim="<?= $r['dataFinal'] ?>" data-status="<?= $r['status'] ?>">
+                                <button class="btn btn-success" type="button" onclick="acompanhar(this)" data-protocolo="<?= $r['protocolo'] ?>" data-categoria="<?= $r['categoria'] ?>" data-assunto="<?= $r['assunto'] ?>" data-sugestao="<?= $r['sugestao'] ?>" data-bairro="<?= $r['bairro'] ?>" data-rua="<?= $r['rua'] ?>" data-complemento="<?= $r['complemento'] ?>" data-foto="<?= $r['foto'] ?>" data-inicio="<?= $r['dataInicial'] ?>" data-fim="<?= $r['dataFinal'] ?>" data-status="<?= $r['status'] ?>">
                                     <i class="fas fa-search"></i>
                                 </button>
                             </td>
@@ -149,7 +149,7 @@ unset($_SESSION["mensagem"]);
 
                         <div class="col-md-6">
                             <label class="form-label">Protocolo</label>
-                            <input type="text" id="id" class="form-control" readonly>
+                            <input type="text" id="protocolo" class="form-control" readonly>
                         </div>
 
                         <div class="col-md-6">
@@ -297,85 +297,85 @@ unset($_SESSION["mensagem"]);
     <script>
         function atualizarLinhaTempo(status) {
 
-        const etapas = [
-            "Enviada",
-            "Recebida",
-            "Encaminhada",
-            "Finalizada"
-        ];
+            const etapas = [
+                "Enviada",
+                "Recebida",
+                "Encaminhada",
+                "Finalizada"
+            ];
 
-        const linhaTempo = document.getElementById("linhaTempo");
+            const linhaTempo = document.getElementById("linhaTempo");
 
-        const statusAtual = status.trim().toLowerCase();
+            const statusAtual = status.trim().toLowerCase();
 
-        const indiceAtual = etapas.findIndex(
-            etapa => etapa.toLowerCase() === statusAtual
-        );
+            const indiceAtual = etapas.findIndex(
+                etapa => etapa.toLowerCase() === statusAtual
+            );
 
-        if (indiceAtual === -1) {
-            linhaTempo.innerHTML = `
-                <div class="alert alert-warning">
-                    Status não identificado: ${status}
-                </div>
-            `;
-            return;
-        }
-
-        let html = "";
-
-        etapas.forEach((etapa, indice) => {
-
-            let icone = "circle";
-            let cor = "secondary";
-            let texto = "text-muted";
-
-            if (indice < indiceAtual) {
-                icone = "check-circle-fill";
-                cor = "success";
-                texto = "text-success";
-
-            } else if (indice === indiceAtual) {
-                icone = "record-circle";
-                cor = "primary";
-                texto = "text-primary fw-bold";
+            if (indiceAtual === -1) {
+                linhaTempo.innerHTML = `
+                    <div class="alert alert-warning">
+                        Status não identificado: ${status}
+                    </div>
+                `;
+                return;
             }
 
-            html += `
-                <div class="d-flex align-items-stretch gap-3">
+            let html = "";
 
-                    <div class="d-flex flex-column align-items-center">
+            etapas.forEach((etapa, indice) => {
 
-                        <i class="fas fa-${icone} text-${cor}"
-                        style="font-size: 22px;"></i>
+                let icone = "circle";
+                let cor = "secondary";
+                let texto = "text-muted";
 
-                        ${indice !== etapas.length - 1 ? `
-                            <div style="
-                                width: 2px;
-                                height: 45px;
-                                background-color: ${indice < indiceAtual ? '#198754' : '#dee2e6'};
-                            "></div>
-                        ` : ""}
+                if (indice < indiceAtual) {
+                    icone = "check-circle-fill";
+                    cor = "success";
+                    texto = "text-success";
+
+                } else if (indice === indiceAtual) {
+                    icone = "record-circle";
+                    cor = "primary";
+                    texto = "text-primary fw-bold";
+                }
+
+                html += `
+                    <div class="d-flex align-items-stretch gap-3">
+
+                        <div class="d-flex flex-column align-items-center">
+
+                            <i class="fas fa-${icone} text-${cor}"
+                            style="font-size: 22px;"></i>
+
+                            ${indice !== etapas.length - 1 ? `
+                                <div style="
+                                    width: 2px;
+                                    height: 45px;
+                                    background-color: ${indice < indiceAtual ? '#198754' : '#dee2e6'};
+                                "></div>
+                            ` : ""}
+
+                        </div>
+
+                        <div class="pb-4">
+                            <span class="${texto}">
+                                ${etapa}
+                            </span>
+
+                            ${indice === indiceAtual ? `
+                                <div class="small text-muted">
+                                    Etapa atual da solicitação
+                                </div>
+                            ` : ""}
+                        </div>
 
                     </div>
+                `;
+            });
 
-                    <div class="pb-4">
-                        <span class="${texto}">
-                            ${etapa}
-                        </span>
-
-                        ${indice === indiceAtual ? `
-                            <div class="small text-muted">
-                                Etapa atual da solicitação
-                            </div>
-                        ` : ""}
-                    </div>
-
-                </div>
-            `;
-        });
-
-        linhaTempo.innerHTML = html;
-    }
+            linhaTempo.innerHTML = html;
+        }
 
         function acompanhar(botao) {
 
@@ -383,7 +383,7 @@ unset($_SESSION["mensagem"]);
             const dados = botao.dataset;
 
             // Preenche os campos do modal
-            document.getElementById("id").value = dados.id;
+            document.getElementById("protocolo").value = dados.protocolo;
             document.getElementById("categoria").value = dados.categoria;
             document.getElementById("assunto").value = dados.assunto;
             document.getElementById("sugestao").value = dados.sugestao;

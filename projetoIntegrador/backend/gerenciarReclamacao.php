@@ -80,15 +80,6 @@ switch ($acao) {
         $inicio = $_POST["inicio"] ?? "";
         $fim = $_POST["fim"] ?? "";
 
-        if ($inicio === "" || $fim === "") {
-
-            $_SESSION["mensagem"] = "Informe as duas datas.";
-            $_SESSION["tema"] = "danger";
-
-            header("Location: ../frontend/indexModerador.php");
-            exit;
-        }
-
         if ($inicio > $fim) {
 
             $_SESSION["mensagem"] = "A data inicial não pode ser maior que a data final.";
@@ -112,6 +103,26 @@ switch ($acao) {
 
             unset($_SESSION["mensagem"], $_SESSION["tema"]);
 
+        }
+
+        header("Location: ../frontend/indexModerador.php");
+        exit;
+
+    case "Editar":
+        $id = $_POST["id"] ?? "";
+        $status = $_POST["status"] ?? "";
+
+        $ok = $reclamacao->editar(
+            $id, $status
+        );
+
+        if ($ok) {
+            $_SESSION["mensagem"] = "Edição realizada com sucesso.";
+            $_SESSION["tema"] = "success";
+        }
+        else {
+            $_SESSION["mensagem"] = "Não foi possível realizar o a edição.";
+            $_SESSION["tema"] = "danger";
         }
 
         header("Location: ../frontend/indexModerador.php");
