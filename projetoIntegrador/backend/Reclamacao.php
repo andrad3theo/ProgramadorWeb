@@ -125,23 +125,23 @@ class Reclamacao {
         return ['id' => $this->conn->lastInsertId(), 'protocolo' => $protocolo, 'senha' => $senha];
     }
 
-    public function editar(int $id, string $status): bool {
+    public function editar(int $id, string $status, string $categoria): bool {
         if ($status === "Finalizada") {
             $data = new DateTime("now");
             $fim = $data->format("Y-m-d H:i:s");
 
-            $sql = "UPDATE tb_reclamacoes_anonimas SET status = :status, dataFinal = :fim  WHERE id_reclamacao = :id";
+            $sql = "UPDATE tb_reclamacoes_anonimas SET status = :status, categoria = :categoria, dataFinal = :fim  WHERE id_reclamacao = :id";
 
             $stmt = $this->conn->prepare($sql);
 
-            return $stmt->execute(['id' => $id, 'status'=> $status, 'fim'=> $fim]);
+            return $stmt->execute(['id' => $id, 'status'=> $status, 'fim'=> $fim, 'categoria' => $categoria]);
         }
         else {
-            $sql = "UPDATE tb_reclamacoes_anonimas SET status = :status  WHERE id_reclamacao = :id";
+            $sql = "UPDATE tb_reclamacoes_anonimas SET status = :status, categoria = :categoria WHERE id_reclamacao = :id";
 
             $stmt = $this->conn->prepare($sql);
 
-            return $stmt->execute(['id' => $id, 'status'=> $status]);
+            return $stmt->execute(['id' => $id, 'status'=> $status, 'categoria' => $categoria]);
         }
     }
 

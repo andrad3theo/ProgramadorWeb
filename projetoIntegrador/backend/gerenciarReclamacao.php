@@ -111,17 +111,16 @@ switch ($acao) {
     case "Editar":
         $id = $_POST["id"] ?? "";
         $status = $_POST["status"] ?? "";
-
-        $ok = $reclamacao->editar(
-            $id, $status
-        );
+        $categoria = $_POST["categoria"] ?? "";
+        
+        $ok = $reclamacao->editar($id, $status, $categoria);
 
         if ($ok) {
-            $_SESSION["mensagem"] = "Edição realizada com sucesso.";
+            $_SESSION["mensagem"] = "Atualização realizada com sucesso.";
             $_SESSION["tema"] = "success";
         }
         else {
-            $_SESSION["mensagem"] = "Não foi possível realizar o a edição.";
+            $_SESSION["mensagem"] = "Não foi possível realizar o a atualização.";
             $_SESSION["tema"] = "danger";
         }
 

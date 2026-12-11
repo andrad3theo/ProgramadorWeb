@@ -84,7 +84,7 @@ unset($_SESSION["mensagem"], $_SESSION["tema"]);
                             <td><?= $r['assunto'] ?></td>
                             <td><?= $r['status'] ?></td>
                             <td>
-                                <button class="btn btn-success" type="button" onclick="acompanhar(this)" data-id="<?= $r['id_reclamacao'] ?>" data-protocolo="<?= $r['protocolo'] ?>" data-categoria="<?= $r['categoria'] ?>" data-assunto="<?= $r['assunto'] ?>" data-sugestao="<?= $r['sugestao'] ?>" data-bairro="<?= $r['bairro'] ?>" data-rua="<?= $r['rua'] ?>" data-complemento="<?= $r['complemento'] ?>" data-foto="<?= $r['foto'] ?>" data-inicio="<?= $r['dataInicial'] ?>" data-fim="<?= $r['dataFinal'] ?>" data-status="<?= $r['status'] ?>">
+                                <button class="btn btn-success" type="button" onclick="acompanhar(this)" data-id="<?= $r['id_reclamacao'] ?>" data-protocolo="<?= $r['protocolo'] ?>" data-categoria="<?= $r['categoria'] ?>" data-assunto="<?= $r['assunto'] ?>" data-descricao="<?= $r['descricao'] ?>" data-sugestao="<?= $r['sugestao'] ?>" data-bairro="<?= $r['bairro'] ?>" data-rua="<?= $r['rua'] ?>" data-complemento="<?= $r['complemento'] ?>" data-foto="<?= $r['foto'] ?>" data-inicio="<?= $r['dataInicial'] ?>" data-fim="<?= $r['dataFinal'] ?>" data-status="<?= $r['status'] ?>">
                                     <i class="fas fa-search"></i>
                                 </button>
                             </td>
@@ -134,8 +134,8 @@ unset($_SESSION["mensagem"], $_SESSION["tema"]);
                     <button type="button" class="btn-close"
                         data-bs-dismiss="modal"></button>
                 </div>
-
-                <div class="modal-body">
+                <form action="../backend/gerenciarReclamacao.php" method="post">
+                    <div class="modal-body">
 
                     <div class="row g-3">
 
@@ -148,84 +148,90 @@ unset($_SESSION["mensagem"], $_SESSION["tema"]);
                             <div id="linhaTempo"></div>
 
                         </div>
-                        <form action="../backend/gerenciarReclamacao.php" method="post">
-                            <div class="col-md-6">
-                                <label class="form-label">Protocolo</label>
+                        
+                            <div class="col-md-12">
+                                <label class="form-label">Protocolo:</label>
                                 <input type="text" id="protocolo" name="protocolo" class="form-control" readonly>
                             </div>
 
-                            <div class="col-md-6">
-                                <label class="form-label">Categoria</label>
-                                <input type="text" id="categoria" class="form-control" readonly>
+                            <div class="col-md-12">
+                                <label for="categoria">Categoria:</label>
+                                <select class="form-select" id="categoria" name="categoria">
+                                    <option value="Água">Água</option>
+                                    <option value="Educação">Educação</option>
+                                    <option value="Saúde">Saúde</option>
+                                    <option value="Iluminação Pública">Iluminação Pública</option>
+                                    <option value="Limpeza Pública">Limpeza Pública</option>
+                                </select>
                             </div>
 
                             <div class="col-12">
-                                <label class="form-label">Assunto</label>
+                                <label class="form-label">Assunto:</label>
                                 <input type="text" id="assunto" class="form-control" readonly>
                             </div>
 
                             <div class="col-12">
-                                <label class="form-label">Sugestão</label>
+                                <label class="form-label">Descrição:</label>
+                                <input type="text" id="descricao" class="form-control" readonly>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Sugestão:</label>
                                 <textarea id="sugestao" class="form-control" rows="3" readonly></textarea>
                             </div>
 
                             <div class="col-md-6">
-                                <label class="form-label">Bairro</label>
+                                <label class="form-label">Bairro:</label>
                                 <input type="text" id="bairro" class="form-control" readonly>
                             </div>
 
                             <div class="col-md-6">
-                                <label class="form-label">Rua</label>
+                                <label class="form-label">Rua:</label>
                                 <input type="text" id="rua" class="form-control" readonly>
                             </div>
 
                             <div class="col-12">
-                                <label class="form-label">Complemento</label>
+                                <label class="form-label">Complemento:</label>
                                 <input type="text" id="complemento" class="form-control" readonly>
                             </div>
 
                             <div class="col-md-6">
-                                <label class="form-label">Data inicial</label>
+                                <label class="form-label">Data inicial:</label>
                                 <input type="text" id="dataInicial" class="form-control" readonly>
                             </div>
 
                             <div class="col-md-6">
-                                <label class="form-label">Data final</label>
+                                <label class="form-label">Data final:</label>
                                 <input type="text" id="dataFinal" class="form-control" readonly>
                             </div>
 
                             <div class="col-12">
-                                <label class="form-label">Foto</label>
+                                <label class="form-label">Foto:</label>
                                 <div id="fotoContainer"></div>
                             </div>
 
                             <div class="mb-3 col-12">
                                 <label for="status">Status:</label>
                                 <select class="form-select" id="status" name="status">
-                                    <option value="" selected>Alterar status</option>
                                     <option value="Enviada">Enviada</option>
                                     <option value="Recebida">Recebida</option>
                                     <option value="Encaminhada">Encaminhada</option>
                                     <option value="Finalizada">Finalizada</option>
                                 </select>
                             </div>
-
-                            <div class="d-grid gap-2">
-                                <input type="hidden" id="id" name="id">
-                                <input class="btn btn-success" type="submit" id="acao" name="acao" value="Editar">
-                            </div>
-                        </form>        
+     
                     </div>
+                              
 
                 </div>
 
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary"
-                        data-bs-dismiss="modal">
-                        Fechar
-                    </button>
+                    <div class="d-grid gap-2">
+                        <input type="hidden" id="id" name="id">
+                        <input class="btn btn-success" type="submit" id="acao" name="acao" value="Editar">
+                    </div>
                 </div>
-
+                </form>  
             </div>
         </div>
     </div>
@@ -337,12 +343,14 @@ unset($_SESSION["mensagem"], $_SESSION["tema"]);
             document.getElementById("protocolo").value = dados.protocolo;
             document.getElementById("categoria").value = dados.categoria;
             document.getElementById("assunto").value = dados.assunto;
+            document.getElementById("descricao").value = dados.descricao;
             document.getElementById("sugestao").value = dados.sugestao;
             document.getElementById("bairro").value = dados.bairro;
             document.getElementById("rua").value = dados.rua;
             document.getElementById("complemento").value = dados.complemento;
             document.getElementById("dataInicial").value = formatarData(dados.inicio);
             document.getElementById("dataFinal").value = formatarData(dados.fim);
+            document.getElementById("status").value = dados.status;
             atualizarLinhaTempo(dados.status);
 
             // Exibe a foto, caso exista
