@@ -36,6 +36,17 @@ class Usuario {
     return $stmt->fetch();
     }
 
+    public function buscarPorId(int $id): array | false {
+        $sql = "SELECT id_usuario, nome, cpf, email
+            FROM tb_usuarios
+            WHERE id_usuario = :id";
+
+    $stmt = $this->conn->prepare($sql);
+    $stmt->execute(["id" => $id]);
+
+    return $stmt->fetch();
+    }
+
     public function cadastrar(string $nome, string $cpf, string $email, string $senha, bool $notificacao): string {
         $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
 
@@ -48,14 +59,12 @@ class Usuario {
         return $this->conn->lastInsertId();
     }
 
-    public function editar(int $id, string $nome, string $cpf, string $email, string $senha): bool {
-        $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
-
-        $sql = "UPDATE tb_usuarios SET nome = :nome, cpf = :cpf, email = :email, senha = :senha WHERE id_usuario = :id";
+    public function editar(int $id, string $nome, string $email): bool {
+        $sql = "UPDATE tb_usuarios SET nome = :nome, email = :email WHERE id_usuario = :id";
 
         $stmt = $this->conn->prepare($sql);
 
-        return $stmt->execute(['id' => $id,'nome'=> $nome, 'cpf' => $cpf, 'email' => $email, 'senha' => $senhaHash]);
+        return $stmt->execute(['id' => $id, 'nome'=> $nome, 'email' => $email]);
     }
 
     public function deletar(int $id): bool {

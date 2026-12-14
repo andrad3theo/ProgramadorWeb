@@ -23,7 +23,7 @@ if (isset($_SESSION["reclamacaoPesquisada"])) {
 $mensagem = $_SESSION["mensagem"] ?? "";
 $tema = $_SESSION["tema"] ?? "";
 
-unset($_SESSION["mensagem"]);
+unset($_SESSION["mensagem"], $_SESSION["tema"]);
 ?>
 
 <div class="container my-5 min-vh-100">
@@ -41,7 +41,15 @@ unset($_SESSION["mensagem"]);
                 </div>
                 <div class="col-6">
                     <label for="senha" class="form-label">Senha:</label>
-                    <input type="password" class="form-control" id="senha" name="senha" required>
+                    <div class="input-group">
+                        <input type="password" class="form-control" id="senha" name="senha" required>
+                        <button
+                            class="btn btn-outline-secondary"
+                            type="button"
+                            onclick="mostrarSenha()"    >
+                            <i class="bi bi-eye" id="iconeSenha"></i>
+                        </button>
+                    </div>
                 </div>
                 <div class="col-auto">
                     <input type="submit" class="btn btn-success" id="acao" name="acao" value="Pesquisar">
@@ -114,8 +122,6 @@ unset($_SESSION["mensagem"]);
     </div>
     
 </div>
-
-<?php include_once("./footer.php") ?>
 
     <!-- Modal Acompanhar -->
     <div class="modal fade" id="modalAcompanhar" tabindex="-1"
@@ -271,7 +277,7 @@ unset($_SESSION["mensagem"]);
         </div>
     </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <?php include_once("./footer.php") ?>
 
     <?php if ($cadastroRealizado): ?>
     <script>
@@ -295,6 +301,26 @@ unset($_SESSION["mensagem"]);
     <?php endif; ?>                           
 
     <script>
+        function mostrarSenha() {
+
+            const senha = document.getElementById("senha");
+            const icone = document.getElementById("iconeSenha");
+
+            if (senha.type === "password") {
+
+                senha.type = "text";
+                icone.classList.remove("bi-eye");
+                icone.classList.add("bi-eye-slash");
+
+            } else {
+
+                senha.type = "password";
+                icone.classList.remove("bi-eye-slash");
+                icone.classList.add("bi-eye");
+
+            }
+        }
+        
         function atualizarLinhaTempo(status) {
 
             const etapas = [

@@ -139,6 +139,60 @@ switch ($acao) {
             header("Location: ../frontend/cadastroUsuario.php");
             exit;
         }
+    
+    case "Editar":
+        // Identifica o usuário pela sessão, não pelo formulário
+        if (!isset($_SESSION["id_usuario"])) {
+            header("Location: ../frontend/login.php");
+            exit;
+        }
+
+        $id = (int) $_SESSION["id_usuario"];
+
+        $nome = trim($_POST["nome"] ?? "");
+        $email = trim($_POST["email"] ?? "");
+
+        if ($nome === "" || $email === "") {
+
+            $_SESSION["mensagem"] = "Preencha todos os campos.";
+            $_SESSION["tema"] = "danger";
+
+            header("Location: ../frontend/editarUsuario.php");
+            exit;
+        }
+
+        try {
+            $ok = $usuario->editar($id, $nome, $email);
+
+            if ($ok) {
+
+                // Atualiza os dados armazenados na sessão
+                $_SESSION["nome"] = $nome;
+                $_SESSION["email"] = $email;
+
+                $_SESSION["mensagem"] = "Dados atualizados com sucesso.";
+                $_SESSION["tema"] = "success";
+
+            } else {
+
+                $_SESSION["mensagem"] = "Não foi possível atualizar seus dados.";
+                $_SESSION["tema"] = "danger";
+            }
+
+        } catch (PDOException $e) {
+            // Exemplo: e-mail já utilizado por outra conta
+            if ($e->getCode() === "23000") {
+                $_SESSION["mensagem"] = "Este e-mail já está cadastrado.";
+            } else {
+                $_SESSION["mensagem"] = "Ocorreu um erro ao atualizar seus dados.";
+            }
+
+            $_SESSION["tema"] = "danger";
+        }
+
+        header("Location: ../frontend/editarUsuario.php");
+        exit;
+
     case "Entrar":
         try {
 

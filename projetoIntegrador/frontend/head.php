@@ -13,6 +13,7 @@ if (session_status() == PHP_SESSION_NONE) {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="./css/acessibilidade.css">
 </head>
 <body class="bg-light">
     <header>
@@ -28,47 +29,58 @@ if (session_status() == PHP_SESSION_NONE) {
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <?php if($_SESSION['tipo'] === "Comum") { ?>
                             <li class="nav-item">
-                                <a class="nav-link" href="./index.php">Início</a>
+                                <a class="nav-link" href="./index.php" aria-label="Início">Início</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="./acompanharSolicitacoes.php">Acompanhar Solicitações</a>
+                                <a class="nav-link" href="./acompanharSolicitacoes.php" aria-label="Acompanhar solicitações">Acompanhar Solicitações</a>
                             </li>
                         <?php } ?>
                         <?php if($_SESSION['tipo'] === "Servidor") { ?>
                             <li class="nav-item">
-                                <a class="nav-link" href="./indexModerador.php">Início</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">Reclamações</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">Sugestões</a>
+                                <a class="nav-link" href="./indexModerador.php" aria-label="Início">Início</a>
                             </li>
                         <?php } ?>
                     </ul>
                     <?php } else { ?>
                         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                             <li class="nav-item">
-                                <a class="nav-link" href="./index.php">Início</a>
+                                <a class="nav-link" href="./index.php" aria-label="Início">Início</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="./acompanharSolicitacoes.php">Acompanhar Solicitações</a>
+                                <a class="nav-link" href="./acompanharSolicitacoes.php" aria-label="Acompanhar solicitações">Acompanhar Solicitações</a>
                             </li>
                         </ul>
                     <?php } ?>
 
                     <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                         <li class="nav-item mx-1">
-                            <a class="nav-link" href="#"><i class="fas fa-blind"></i></a>
+                            <button type="button" class="nav-link" id="diminuirFonte"
+                                aria-label="Diminuir tamanho da fonte" title="Diminuir fonte">
+                                A-
+                            </button>
                         </li>
+
                         <li class="nav-item mx-1">
-                            <a class="nav-link" href="#">A-</a>
+                            <button type="button" class="nav-link" id="aumentarFonte"
+                                aria-label="Aumentar tamanho da fonte" title="Aumentar fonte">
+                                A+
+                            </button>
                         </li>
+
                         <li class="nav-item mx-1">
-                            <a class="nav-link" href="#">A+</a>
+                            <button type="button" class="nav-link" id="alternarContraste"
+                                aria-label="Ativar ou desativar alto contraste"
+                                aria-pressed="false" title="Alto contraste">
+                                <i class="fas fa-circle-half-stroke"></i>
+                            </button>
                         </li>
+
                         <li class="nav-item mx-1">
-                            <a class="navbar-brand" href="#"><img src="./imagens/contraste.png" alt="contraste" height="24"></a>
+                            <button type="button" class="nav-link" id="restaurarAcessibilidade"
+                                aria-label="Restaurar configurações de acessibilidade"
+                                title="Restaurar configurações">
+                                <i class="fas fa-rotate-left"></i>
+                            </button>
                         </li>
 
                         <?php if(isset($_SESSION['id_usuario']) || isset($_SESSION['id_servidor'])) { ?>
@@ -79,10 +91,10 @@ if (session_status() == PHP_SESSION_NONE) {
                                 <?php echo $_SESSION['nome']; ?>
                             </a>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="#">Perfil</a></li>
+                                <li><a class="dropdown-item" href="editarUsuario.php" aria-label="Perfil">Perfil</a></li>
                                 <li>
                                     <form action="../backend/gerenciarUsuario.php" method="post">
-                                        <button type="submit" class="dropdown-item" name="acao" value="Sair">
+                                        <button type="submit" class="dropdown-item" name="acao" value="Sair" aria-label="Sair">
                                             Sair
                                         </button>
                                     </form>
@@ -92,7 +104,7 @@ if (session_status() == PHP_SESSION_NONE) {
 
                         <?php } else { ?>
                         <li class="nav-item">
-                            <a class="nav-link" href="./login.php">Entrar</a>
+                            <a class="nav-link" href="./login.php" aria-label="Entrar">Entrar</a>
                         </li>
                         <?php } ?>
                     </ul>

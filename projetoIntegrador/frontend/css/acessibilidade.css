@@ -1,0 +1,44 @@
+/* Alto contraste */
+body.alto-contraste {
+    background-color: #000 !important;
+    color: #fff !important;
+}
+
+body.alto-contraste * {
+    color: #fff !important;
+    border-color: #fff !important;
+}
+
+body.alto-contraste .navbar {
+    background-color: #000 !important;
+}
+
+body.alto-contraste .card,
+body.alto-contraste .modal-content,
+body.alto-contraste .dropdown-menu,
+body.alto-contraste .form-control,
+body.alto-contraste .form-select {
+    background-color: #000 !important;
+    color: #fff !important;
+    border: 1px solid #fff !important;
+}
+
+body.alto-contraste a,
+body.alto-contraste button {
+    color: #ffff00 !important;
+}
+
+body.alto-contraste img {
+    border: 1px solid #fff;
+}
+
+/* Foco visível para navegação pelo teclado */
+:focus-visible {
+    outline: 3px solid #005fcc !important;
+    outline-offset: 3px;
+}
+
+/* Transição suave do tamanho da fonte */
+html {
+    font-size: 100%;
+}

@@ -117,8 +117,6 @@ unset($_SESSION["mensagem"], $_SESSION["tema"]);
     
 </div>
 
-<?php include_once("./footer.php") ?>
-
     <!-- Modal Acompanhar -->
     <div class="modal fade" id="modalAcompanhar" tabindex="-1"
         aria-labelledby="tituloModal" aria-hidden="true">
@@ -235,8 +233,8 @@ unset($_SESSION["mensagem"], $_SESSION["tema"]);
             </div>
         </div>
     </div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>         
+      
+<?php include_once("./footer.php") ?>
 
     <script>
         function atualizarLinhaTempo(status) {
