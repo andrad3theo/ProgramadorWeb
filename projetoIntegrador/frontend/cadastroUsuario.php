@@ -35,7 +35,7 @@ unset($_SESSION["mensagem"], $_SESSION["tema"]);
                     <form action="../backend/gerenciarUsuario.php" method="post">
                         <div class="mb-3 col-12">
                             <label for="nome" class="form-label">Nome:</label>
-                            <input type="text" class="form-control" id="nome" name="nome" required>
+                            <input type="text" class="form-control" id="nome" name="nome" autofocus required>
                         </div>
                         <div class="mb-3 col-12">
                             <label for="cpf" class="form-label">CPF:</label>
@@ -52,7 +52,8 @@ unset($_SESSION["mensagem"], $_SESSION["tema"]);
                                 <button
                                     class="btn btn-outline-secondary"
                                     type="button"
-                                    onclick="mostrarSenha()"    >
+                                    onclick="mostrarSenha()"
+                                    aria-label="Mostrar senha">
                                     <i class="bi bi-eye" id="iconeSenha"></i>
                                 </button>
                             </div>
@@ -64,7 +65,8 @@ unset($_SESSION["mensagem"], $_SESSION["tema"]);
                                 <button
                                     class="btn btn-outline-secondary"
                                     type="button"
-                                    onclick="mostrarConfirmarSenha()"    >
+                                    onclick="mostrarConfirmarSenha()"
+                                    aria-label="Mostrar confirmação de senha">
                                     <i class="bi bi-eye" id="iconeSenha"></i>
                                 </button>
                             </div>

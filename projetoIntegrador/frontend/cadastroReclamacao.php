@@ -10,7 +10,7 @@ include_once("./head.php");
                 <form action="../backend/gerenciarReclamacao.php" method="post" enctype="multipart/form-data">
                     <div class="mb-3 col-12">
                         <label for="categoria">Categoria:</label>
-                        <select class="form-select" id="categoria" name="categoria" required>
+                        <select class="form-select" id="categoria" name="categoria" autofocus required>
                             <option selected>Escolha uma opção</option>
                             <option value="Água">Água</option>
                             <option value="Educação">Educação</option>

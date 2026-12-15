@@ -37,7 +37,7 @@ unset($_SESSION["mensagem"], $_SESSION["tema"]);
                 <legend class="col-12">Solicitação anônima</legend>
                 <div class="col-6">
                     <label for="protocolo" class="form-label">Protocolo:</label>
-                    <input type="text" class="form-control" id="protocolo" name="protocolo" required>
+                    <input type="text" class="form-control" id="protocolo" name="protocolo" autofocus required>
                 </div>
                 <div class="col-6">
                     <label for="senha" class="form-label">Senha:</label>
@@ -46,7 +46,8 @@ unset($_SESSION["mensagem"], $_SESSION["tema"]);
                         <button
                             class="btn btn-outline-secondary"
                             type="button"
-                            onclick="mostrarSenha()"    >
+                            onclick="mostrarSenha()"
+                            aria-label="Mostrar senha">
                             <i class="bi bi-eye" id="iconeSenha"></i>
                         </button>
                     </div>
